@@ -29,7 +29,6 @@ os.makedirs(UPLOAD_DIR, exist_ok=True)
 FRONTEND_DIR = os.path.join(os.path.dirname(__file__), "../frontend")
 
 
-# ── Startup ──────────────────────────────────────────────────────────────────
 
 @app.on_event("startup")
 async def startup():
@@ -42,7 +41,6 @@ async def shutdown():
     db.close()
 
 
-# ── Static frontend ───────────────────────────────────────────────────────────
 
 app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")
 
@@ -52,7 +50,6 @@ async def root():
     return FileResponse(os.path.join(FRONTEND_DIR, "index.html"))
 
 
-# ── Models ────────────────────────────────────────────────────────────────────
 
 @app.get("/api/models")
 async def get_models():
@@ -68,7 +65,6 @@ async def get_models():
     return {"models": models}
 
 
-# ── Documents ─────────────────────────────────────────────────────────────────
 
 @app.get("/api/documents")
 async def list_documents():
@@ -130,8 +126,6 @@ async def delete_document(doc_id: str):
     return {"success": True, "message": "Document deleted successfully"}
 
 
-# ── Chat ──────────────────────────────────────────────────────────────────────
-
 class ChatRequest(BaseModel):
     query: str
     model: str = "qwen2.5:3b"
@@ -155,8 +149,6 @@ async def chat(request: ChatRequest):
     result = await generate_response(request.query, request.model)
     return result
 
-
-# ── Health ────────────────────────────────────────────────────────────────────
 
 @app.get("/api/health")
 async def health():

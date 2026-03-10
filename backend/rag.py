@@ -38,13 +38,10 @@ async def generate_response(query: str, model: str) -> dict:
     if model not in AVAILABLE_MODELS:
         model = "qwen2.5:3b"
 
-    # Step 1: Retrieve chunks from Neo4j
     chunks = retrieve_relevant_chunks(query, top_k=4)
 
-    # Step 2: Build prompt
     prompt = build_prompt(query, chunks)
 
-    # Step 3: Generate with Ollama
     async with httpx.AsyncClient(timeout=120.0) as client:
         response = await client.post(
             f"{OLLAMA_BASE}/api/generate",
