@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GraphRAG — Multi-Model Knowledge Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <div>
+          <div class="logo-title">GraphRAG</div>
+          <div class="logo-sub">Neo4j · Ollama</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Model Selector -->
+    <div class="section-label">MODEL</div>
+    <div class="model-selector" id="modelSelector">
+      <div class="model-loading">Loading models…</div>
+    </div>
+
+    <!-- Upload -->
+    <div class="section-label">KNOWLEDGE BASE</div>
+    <div class="upload-zone" id="uploadZone">
+      <input type="file" id="fileInput" accept=".pdf,.docx,.txt" hidden multiple />
+      <div class="upload-icon">↑</div>
+      <div class="upload-text">Drop files here</div>
+      <div class="upload-sub">PDF · DOCX · TXT</div>
+      <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+        Choose Files
+      </button>
+    </div>
+
+    <div id="uploadStatus" class="upload-status hidden"></div>
+
+    <div class="section-label" style="margin-top:20px">
+      DOCUMENTS
+      <span id="docCount" class="doc-count">0</span>
+    </div>
+    <div class="documents-list" id="documentsList">
+      <div class="empty-docs">No documents indexed</div>
+    </div>
+
+    <div class="status-bar" id="statusBar">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">Checking connection…</span>
+    </div>
+  </aside>
+
+  <!-- Main chat area -->
+  <main class="main">
+    <div class="chat-header">
+      <div class="chat-title">
+        <span class="italic">Ask your documents</span>
+      </div>
+      <div class="active-model-badge" id="activeBadge">—</div>
+    </div>
+
+    <div class="messages" id="messages">
+      <div class="welcome">
+        <div class="welcome-icon">⬡</div>
+        <h2>GraphRAG Chat</h2>
+        <p>Upload documents on the left, then ask anything.<br/>
+        Answers are grounded in your knowledge base using<br/>
+        <strong>Neo4j Graph RAG</strong>
+      </div>
+    </div>
+
+    <div class="input-area">
+      <div class="input-wrapper">
+        <textarea
+          id="queryInput"
+          placeholder="Ask a question about your documents…"
+          rows="1"
+          onkeydown="handleKey(event)"
+        ></textarea>
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+          <span>↑</span>
+        </button>
+      </div>
+      <div class="input-hint">Enter to send · Shift+Enter for new line</div>
+    </div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
